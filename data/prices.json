@@ -1,0 +1,23 @@
+{
+  "source": "WFP Food Prices & Food Insecurity Report (ReliefWeb) and TOLOnews",
+  "last_verified": "2026-12-30",
+  "records": [
+    {"item":"Wheat flour (high quality)","unit":"AFN/kg","price":31,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Wheat flour (low quality)","unit":"AFN/kg","price":28,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Rice (high quality)","unit":"AFN/kg","price":137,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Rice (low quality)","unit":"AFN/kg","price":70,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Pulses","unit":"AFN/kg","price":83,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Sugar","unit":"AFN/kg","price":57.5,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Cooking oil","unit":"AFN/kg","price":103,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Salt","unit":"AFN/kg","price":25,"market":"Kabul","date":"2026-11","source":"https://reliefweb.int/attachments/e38523b5-7ba5-4f35-a563-f7dda0edf494/Afghanistan-Food-Prices-Food-Insecurity-Report-November-2026-DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Wheat flour (high quality)","unit":"AFN/kg","price":32,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Wheat flour (low quality)","unit":"AFN/kg","price":30,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Rice (high quality)","unit":"AFN/kg","price":115,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Rice (low quality)","unit":"AFN/kg","price":63,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Pulses","unit":"AFN/kg","price":89,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Sugar","unit":"AFN/kg","price":70,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Cooking oil","unit":"AFN/kg","price":122,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Salt","unit":"AFN/kg","price":23,"market":"Herat","date":"2026-05","source":"https://reliefweb.int/attachments/89d73420-e6d1-459a-a1cc-1f267b182e0e/Afghanistan_Food_Prices_Food_Insecurity_Report_May_2026_DfA.pdf","last_verified":"2026-12-30"},
+    {"item":"Cooking oil (16L container)","unit":"AFN/16L","price":1600,"market":"Kabul","date":"2025-10","source":"https://www.tolonews.com/business/2025/10/24/wfp-reports-food-price-hike-in-afghanistan-amid-pakistan-crossing-closures","last_verified":"2026-12-30"}
+  ]
+}

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase";
 import {
@@ -10,52 +12,80 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: NextRequest) {
-  const supabase = getSupabase();
-  if (!supabase) {
-    return NextResponse.json(
-      { error: "Supabase is not configured" },
-      { status: 500 }
-    );
-  }
+type VerifiedPrice = {
+  item: string;
+  price: number;
+  unit: string;
+  market: string;
+  date: string;
+  source: string;
+  last_verified: string;
+};
 
+type VerifiedDataset = {
+  source: string;
+  last_verified: string;
+  records: VerifiedPrice[];
+};
+
+function loadVerifiedPrices(): VerifiedDataset {
+  const file = path.join(process.cwd(), "data", "prices.json");
+  const data = JSON.parse(readFileSync(file, "utf8")) as VerifiedDataset;
+  return {
+    source: data.source,
+    last_verified: data.last_verified,
+    records: Array.isArray(data.records) ? data.records : [],
+  };
+}
+
+export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const marketParam = (params.get("market") ?? params.get("بازار") ?? "").trim();
   const itemQuery = (params.get("item") ?? params.get("قلم") ?? "").trim().toLowerCase();
   const marketFilter: MarketFilter = normalizeMarket(marketParam);
 
-  const { data, error } = await supabase
-    .from("prices")
-    .select("item, price, unit, market, created_at")
-    .order("created_at", { ascending: false })
-    .limit(2000);
+  const dataset = loadVerifiedPrices();
+  let prices = dataset.records.filter((row) => {
+    if (marketFilter !== "all" && normalizeMarket(row.market) !== marketFilter) return false;
+    if (itemQuery && !row.item.toLowerCase().includes(itemQuery)) return false;
+    return true;
+  });
 
-  if (error) {
-    return NextResponse.json(
-      { error: "Failed to fetch prices", detail: error.message },
-      { status: 502 }
-    );
+  let userReports: PriceRow[] = [];
+  const supabase = getSupabase();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("prices")
+      .select("item, price, unit, market, created_at")
+      .order("created_at", { ascending: false })
+      .limit(2000);
+
+    if (!error) {
+      userReports = latestPrices((data ?? []) as PriceRow[], marketFilter);
+      if (itemQuery) {
+        userReports = userReports.filter((row) =>
+          row.item.toLowerCase().includes(itemQuery)
+        );
+      }
+    }
   }
 
-  let prices = latestPrices((data ?? []) as PriceRow[], marketFilter);
+  const timestamps = [
+    dataset.last_verified,
+    ...prices.map((row) => row.last_verified),
+    ...userReports.map((row) => row.created_at),
+  ].filter(Boolean);
 
-  if (itemQuery) {
-    prices = prices.filter((row) => row.item.toLowerCase().includes(itemQuery));
-  }
+  const response: Record<string, unknown> = {
+    market: canonicalMarket(marketParam) ?? (marketParam || null),
+    updated_at: timestamps.sort().at(-1) ?? null,
+    source: dataset.source,
+    last_verified: dataset.last_verified,
+    prices,
+    user_reports: userReports,
+  };
 
-  const updatedAt = prices.reduce<string | null>(
-    (latest, row) => (!latest || row.created_at > latest ? row.created_at : latest),
-    null
-  );
-
-  return NextResponse.json(
-    {
-      market: canonicalMarket(marketParam) ?? (marketParam || null),
-      updated_at: updatedAt,
-      prices,
-    },
-    { headers: { "Cache-Control": "no-store" } }
-  );
+  return NextResponse.json(response, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: NextRequest) {
