@@ -40,8 +40,8 @@ function loadVerifiedPrices(): VerifiedDataset {
 
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
-  const marketParam = (params.get("market") ?? params.get("بازار") ?? "").trim();
-  const itemQuery = (params.get("item") ?? params.get("قلم") ?? "").trim().toLowerCase();
+  const marketParam = (params.get("market") ?? params.get("\u0628\u0627\u0632\u0627\u0631") ?? "").trim();
+  const itemQuery = (params.get("item") ?? params.get("\u0642\u0644\u0645") ?? "").trim().toLowerCase();
   const marketFilter: MarketFilter = normalizeMarket(marketParam);
 
   const dataset = loadVerifiedPrices();
